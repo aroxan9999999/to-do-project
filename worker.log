@@ -1,0 +1,34 @@
+ 
+ -------------- celery@pharita v5.5.3 (immunity)
+--- ***** ----- 
+-- ******* ---- Linux-6.14.0-24-generic-x86_64-with-glibc2.39 2025-09-24 11:22:39
+- *** --- * --- 
+- ** ---------- [config]
+- ** ---------- .> app:         todo_project:0x7831c53fe300
+- ** ---------- .> transport:   redis://127.0.0.1:6379/0
+- ** ---------- .> results:     redis://127.0.0.1:6379/1
+- *** --- * --- .> concurrency: 2 (prefork)
+-- ******* ---- .> task events: OFF (enable -E to monitor tasks in this worker)
+--- ***** ----- 
+ -------------- [queues]
+                .> celery           exchange=celery(direct) key=celery
+                
+
+[tasks]
+  . todo.notify_due_tasks
+
+[2025-09-24 11:22:39,738: INFO/MainProcess] Connected to redis://127.0.0.1:6379/0
+[2025-09-24 11:22:39,741: INFO/MainProcess] mingle: searching for neighbors
+[2025-09-24 11:22:40,751: INFO/MainProcess] mingle: all alone
+[2025-09-24 11:22:40,771: INFO/MainProcess] celery@pharita ready.
+[2025-09-24 11:23:00,021: INFO/MainProcess] Task todo.notify_due_tasks[fdcb1a8a-7197-4cf9-b42f-c1597ddcb02f] received
+[2025-09-24 11:23:00,045: WARNING/ForkPoolWorker-2] [NOTIFY] #758633441267814400 '878' due 2025-09-24 20:18:19+00:00 -> DONE
+[2025-09-24 11:23:00,054: WARNING/ForkPoolWorker-2] [NOTIFY] #758617311442636800 'Тестовая задача' due 2025-10-05 11:30:00+00:00 -> IN_PROGRESS
+[2025-09-24 11:23:00,057: WARNING/ForkPoolWorker-2] [NOTIFY] #758620509343584256 'Проверка API (без тегов)' due 2025-10-01 06:00:00+00:00 -> IN_PROGRESS
+[2025-09-24 11:23:00,065: INFO/ForkPoolWorker-2] Task todo.notify_due_tasks[fdcb1a8a-7197-4cf9-b42f-c1597ddcb02f] succeeded in 0.04320006200578064s: {'moved_to_done': 1, 'moved_to_in_progress': 2}
+[2025-09-24 11:24:00,046: INFO/MainProcess] Task todo.notify_due_tasks[89ee0426-bda5-4c58-9d5f-b314203875b3] received
+[2025-09-24 11:24:00,145: INFO/ForkPoolWorker-2] Task todo.notify_due_tasks[89ee0426-bda5-4c58-9d5f-b314203875b3] succeeded in 0.08451311499811709s: {'moved_to_done': 0, 'moved_to_in_progress': 0}
+[2025-09-24 11:25:00,044: INFO/MainProcess] Task todo.notify_due_tasks[c2245de2-5c6c-4196-85e2-6fd2b0f67ab6] received
+[2025-09-24 11:25:00,134: INFO/ForkPoolWorker-2] Task todo.notify_due_tasks[c2245de2-5c6c-4196-85e2-6fd2b0f67ab6] succeeded in 0.0770279029966332s: {'moved_to_done': 0, 'moved_to_in_progress': 0}
+
+worker: Warm shutdown (MainProcess)

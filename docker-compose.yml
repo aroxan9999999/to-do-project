@@ -1,0 +1,43 @@
+version: '3.8'
+
+services:
+  redis:
+    image: redis:7-alpine
+    ports:
+      - "6300:6379"
+
+  web:
+    build: .
+    command: python manage.py runserver 0.0.0.0:8000
+    volumes:
+      - .:/app
+    ports:
+      - "8000:8000"
+    depends_on:
+      - redis
+
+  celery_worker:
+    build: .
+    command: celery -A todo_project worker -l info
+    volumes:
+      - .:/app
+    depends_on:
+      - redis
+      - web
+
+  celery_beat:
+    build: .
+    command: celery -A todo_project beat -l info
+    volumes:
+      - .:/app
+    depends_on:
+      - redis
+      - web
+
+  bot:
+    build: .
+    command: python -m bot.main
+    volumes:
+      - .:/app
+    depends_on:
+      - web
