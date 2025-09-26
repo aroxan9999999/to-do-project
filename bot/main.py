@@ -272,7 +272,7 @@ async def cmd_register(m: Message, command: CommandObject, dialog_manager: Dialo
     username, password = args[0], args[1]
     email = args[2] if len(args) > 2 else ""
     async with api.session.post(
-        f"{CFG.api_base}/auth/register/",
+        f"{CFG.api_base}auth/register/",
         headers={"Content-Type": "application/json"},
         data=json.dumps({"username": username, "password": password, "email": email}),
     ) as r:
